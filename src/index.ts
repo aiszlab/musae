@@ -3,6 +3,7 @@
  * components
  */
 export { ActionSheet } from "./components/action-sheet";
+export { Alert } from "./components/alert";
 export { Avatar } from "./components/avatar";
 export { Menu } from "./components/menu";
 export { Loading } from "./components/loading";
