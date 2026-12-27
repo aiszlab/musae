@@ -4,9 +4,6 @@ import React from "react";
 import { Select } from "..";
 import type { Option } from "../../../types/option";
 
-Promise.try ??= ((callback: () => unknown) =>
-  Promise.resolve().then(callback)) as PromiseConstructor["try"];
-
 describe("Select", () => {
   test("uses Input as its only visible input appearance", () => {
     const { container } = render(<Select searchable placeholder="Search..." />);
@@ -230,6 +227,7 @@ describe("Select", () => {
     fireEvent.click(inputor!);
 
     expect(document.querySelector(".musae-dropdown")).not.toBeInTheDocument();
-    expect(inputor).toHaveClass("styles__root.disabled", "styles__root.invalid");
+    expect(input).toBeDisabled();
+    expect(input).toHaveAttribute("aria-invalid", "true");
   });
 });
