@@ -8,6 +8,7 @@ import type { CalendarProps } from "../../types/calendar";
 import { props as $props } from "@stylexjs/stylex";
 import { positions } from "../theme/tokens.stylex";
 import { IconButton } from "../icon-button";
+import { Button } from "../button";
 import type { CLASS_NAMES } from "./context";
 import { Partialable } from "@aiszlab/relax/types";
 import { $body } from "../theme/theme";
@@ -141,6 +142,130 @@ export const useDateCells = ({
 
 /**
  * @description
+ * month short labels following the current dayjs locale
+ */
+export const useMonths = () => {
+  return useMemo(() => {
+    const months = dayjs.Ls[dayjs.locale()].months ?? [];
+    return months.map((month) => month.slice(0, 3));
+  }, []);
+};
+
+/**
+ * @description
+ * month cells
+ */
+export const useMonthCells = ({
+  focusedAt,
+  value,
+  onClick,
+  disabledDate,
+  classNames,
+}: {
+  focusedAt: Dayjs;
+  value?: Dayjs;
+  onClick: (value: Dayjs) => void;
+  disabledDate?: CalendarProps["disabledDate"];
+  classNames: typeof CLASS_NAMES;
+}) => {
+  const months = useMonths();
+
+  return useMemo(() => {
+    const rows: ReactNode[][] = [];
+    const yearStart = focusedAt.startOf("year");
+
+    for (let index = 0; index < 12; index++) {
+      const month = yearStart.month(index);
+      const isSelected = !!value?.isSame(month, "month");
+      const isDisabled = !!disabledDate?.(month);
+
+      const styled = {
+        cell: $props(styles.grid.cell),
+        trigger: $props(styles.grid.trigger),
+      };
+
+      if (index % 3 === 0) rows.push([]);
+      rows.at(-1)!.push(
+        <td
+          key={index}
+          className={stringify(classNames.monthCell, styled.cell.className)}
+          style={styled.cell.style}
+          aria-selected={isSelected}
+        >
+          <Button
+            variant={isSelected ? "filled" : "text"}
+            color={isSelected ? "primary" : "secondary"}
+            size="small"
+            disabled={isDisabled}
+            className={stringify(classNames.month, styled.trigger.className)}
+            style={styled.trigger.style}
+            onClick={() => onClick(month)}
+          >
+            {months[index] ?? String(index + 1)}
+          </Button>
+        </td>,
+      );
+    }
+
+    return rows.map((cells, index) => <tr key={index}>{cells}</tr>);
+  }, [focusedAt, value, onClick, disabledDate, classNames, months]);
+};
+
+/**
+ * @description
+ * year cells
+ */
+export const useYearCells = ({
+  yearPageStart,
+  value,
+  onSelect,
+  classNames,
+}: {
+  yearPageStart: number;
+  value?: Dayjs;
+  onSelect: (year: number) => void;
+  classNames: typeof CLASS_NAMES;
+}) => {
+  return useMemo(() => {
+    const rows: ReactNode[][] = [];
+
+    for (let index = 0; index < 12; index++) {
+      const year = yearPageStart + index;
+      const isSelected = value?.year() === year;
+
+      const styled = {
+        cell: $props(styles.grid.cell),
+        trigger: $props(styles.grid.trigger),
+      };
+
+      if (index % 3 === 0) rows.push([]);
+      rows.at(-1)!.push(
+        <td
+          key={year}
+          className={stringify(classNames.yearCell, styled.cell.className)}
+          style={styled.cell.style}
+          aria-selected={isSelected}
+        >
+          <Button
+            variant={isSelected ? "filled" : "text"}
+            color={isSelected ? "primary" : "secondary"}
+            size="small"
+            className={stringify(classNames.year, styled.trigger.className)}
+            style={styled.trigger.style}
+            onClick={() => onSelect(year)}
+          >
+            {year}
+          </Button>
+        </td>,
+      );
+    }
+
+    return rows.map((cells, index) => <tr key={index}>{cells}</tr>);
+  }, [yearPageStart, value, onSelect, classNames]);
+};
+
+/**
+ * @description
  * time span
  */
 export const useValue = ({
@@ -197,6 +322,13 @@ export const useFocusedAt = ({
     setFocusedAt((prev) => prev.subtract(1, "month"));
   }, [setFocusedAt]);
 
+  const setYear = useCallback(
+    (year: number) => {
+      setFocusedAt((prev) => prev.year(year));
+    },
+    [setFocusedAt],
+  );
+
   const reset = useCallback(() => {
     setFocusedAt(_focusedAt ?? dayjs());
   }, [_focusedAt]);
@@ -207,6 +339,7 @@ export const useFocusedAt = ({
     subtractMonth,
     addYear,
     subtractYear,
+    setYear,
     reset,
   };
 };

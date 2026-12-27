@@ -3,6 +3,12 @@ import type { Partialable } from "@aiszlab/relax/types";
 import type { ComponentProps } from "./element";
 
 /**
+ * @zh 日历选择模式：按日或按月
+ * @en Calendar selection mode: by day or by month
+ */
+export type CalendarMode = "date" | "month";
+
+/**
  * calendar props
  * @zh 日历组件属性
  */
@@ -27,6 +33,13 @@ export type CalendarProps = ComponentProps & {
    * @default void 0
    */
   disabledDate?: (date: Dayjs) => boolean;
+
+  /**
+   * @zh 选择模式：按日或按月
+   * @en Selection mode: by day or by month
+   * @default "date"
+   */
+  mode?: CalendarMode;
 };
 
 export type Contribution = {

@@ -11,8 +11,17 @@ import { CLASS_NAMES } from "./context";
 import type { CalendarRef } from "../../types/calendar";
 import { useEvent } from "@aiszlab/relax";
 import type { InputRef } from "../../types/input";
+import { stringify } from "@aiszlab/relax/class-name";
 
 const DatePicker = (props: DatePickerProps) => {
+  const {
+    picker = "date",
+    format = picker === "month" ? "YYYY-MM" : "YYYY-MM-DD",
+    label,
+    placeholder,
+    className,
+    style,
+  } = props;
   const { onChange, value } = useValue([props.value, props.onChange]);
   const classNames = useClassNames(CLASS_NAMES);
   const calendarRef = useRef<CalendarRef>(null);
@@ -30,6 +39,7 @@ const DatePicker = (props: DatePickerProps) => {
       pickable={({ close }) => (
         <Calendar
           ref={calendarRef}
+          mode={picker}
           className={styled.calendar.className}
           style={styled.calendar.style}
           value={value}
@@ -45,8 +55,11 @@ const DatePicker = (props: DatePickerProps) => {
       {({ close, toggle, triggerRef }) => (
         <Input
           ref={triggerRef}
-          className={classNames.picker}
-          value={value?.format("YYYY-MM-DD") ?? ""}
+          className={stringify(classNames.picker, className)}
+          style={style}
+          label={label}
+          placeholder={placeholder}
+          value={value?.format(format) ?? ""}
           onBlur={close}
           onClick={toggle}
           onInputorClick={toggle}

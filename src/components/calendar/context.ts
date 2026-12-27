@@ -12,5 +12,9 @@ export const CLASS_NAMES = {
   dateCellInRange: "calendar__date--in-range",
   dateCellRangeFrom: "calendar__date--range-from",
   dateCellRangeTo: "calendar__date--range-to",
+  monthCell: "calendar__month-cell",
+  month: "calendar__month",
+  yearCell: "calendar__year-cell",
+  year: "calendar__year",
   date: "calendar__date",
 } as const;

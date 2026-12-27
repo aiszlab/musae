@@ -61,6 +61,25 @@ describe("leading and trailing wrappers", () => {
   });
 });
 
+describe("floating label", () => {
+  test("floats the label and opens the notch when the input has a value", () => {
+    const { container } = render(
+      <Input label="起贷年月" value="2026-12" readOnly onChange={() => {}} />,
+    );
+
+    expect(container.querySelector("label")).toHaveClass("styles__floatingLabel.placeholder");
+    expect(container.querySelector(".musae-notched-outline__notch")).toHaveClass(
+      "styles__outlineNotch.withLabelAndPlaceholder",
+    );
+  });
+
+  test("keeps the label resting when the input is empty", () => {
+    const { container } = render(<Input label="起贷年月" value="" onChange={() => {}} />);
+
+    expect(container.querySelector("label")).not.toHaveClass("styles__floatingLabel.placeholder");
+  });
+});
+
 describe("invalid state", () => {
   test("applies the error color to the outline without a label", () => {
     const { container, getByRole } = render(<Input invalid />);

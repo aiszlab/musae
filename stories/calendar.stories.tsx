@@ -107,3 +107,14 @@ export const OnlyAllowMonToWed: Story = {
     );
   },
 };
+
+/**
+ * 按月选择
+ */
+export const MonthMode: Story = {
+  render: () => {
+    const [value, setValue] = useState<Dayjs>(dayjs("2026-12-01"));
+
+    return <Calendar mode="month" value={value} onClick={setValue} />;
+  },
+};
