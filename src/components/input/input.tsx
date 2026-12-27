@@ -115,8 +115,8 @@ const Input = forwardRef<InputRef, InputProps>(
         !!trailing && styles.input.hasTrailing,
         disabled && styles.input.disabled,
       ),
-      leading: $props(styles.leading.base),
-      trailing: $props(styles.trailing.base),
+      leading: $props(styles.leading.base, invalid && styles.leading.invalid),
+      trailing: $props(styles.trailing.base, invalid && styles.trailing.invalid),
       outline: $props(styles.outline.base),
       outlineLeading: $props(
         styles.outlineLeading.base,

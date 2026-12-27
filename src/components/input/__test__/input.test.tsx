@@ -112,4 +112,21 @@ describe("invalid state", () => {
     );
     expect(inputor.querySelector("label")).toHaveClass("styles__floatingLabel.invalid");
   });
+
+  test("applies the error color to leading and trailing content when invalid", () => {
+    const { container } = render(
+      <Input
+        invalid
+        leading={<span>L</span>}
+        trailing={<span>T</span>}
+      />,
+    );
+
+    expect(container.getElementsByClassName("styles__leading.base")[0]).toHaveClass(
+      "styles__leading.invalid",
+    );
+    expect(container.getElementsByClassName("styles__trailing.base")[0]).toHaveClass(
+      "styles__trailing.invalid",
+    );
+  });
 });
