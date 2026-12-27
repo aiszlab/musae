@@ -23,6 +23,12 @@ describe("Select", () => {
     expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
   });
 
+  test("renders a floating label associated with the input", () => {
+    render(<Select label="利率模式" options={[{ value: "one", label: "One" }]} />);
+
+    expect(screen.getByLabelText("利率模式")).toBe(screen.getByRole("textbox"));
+  });
+
   test("renders multiple selections inside Input", () => {
     const { container } = render(
       <Select

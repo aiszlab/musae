@@ -27,6 +27,7 @@ const Select = <T extends ValueOrValues = ValueOrValues>({
   onBlur,
   invalid = false,
   placeholder,
+  label,
   onClear,
   disabled = false,
 }: SelectProps<T>) => {
@@ -103,6 +104,7 @@ const Select = <T extends ValueOrValues = ValueOrValues>({
           onOpen={open}
           onClear={onClear ? clear : void 0}
           placeholder={placeholder}
+          label={label}
           disabled={disabled}
           invalid={invalid}
           onClick={() => {

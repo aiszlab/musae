@@ -20,7 +20,7 @@ export type ValueOrValues = Value[] | Value;
  * select props
  */
 export type SelectProps<T extends ValueOrValues = ValueOrValues> = ComponentProps &
-  Pick<InputProps, "onBlur"> & {
+  Pick<InputProps, "onBlur" | "label"> & {
     /**
      * @description
      * options
@@ -129,6 +129,7 @@ export type SelectorProps = ComponentProps &
     | "disabled"
     | "invalid"
     | "onClear"
+    | "label"
   > & {
     /**
      * @zh 已选值
