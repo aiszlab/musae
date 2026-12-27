@@ -84,7 +84,9 @@ export const useFloating = ({
     _floatable.style.opacity = "0";
 
     await Promise.all([
-      Promise.try(() => onEnter?.()).catch(() => null),
+      Promise.resolve()
+        .then(() => onEnter?.())
+        .catch(() => null),
       animate(_floatable, { opacity: 1 }, { duration: 0.2 }),
     ]);
     await onEntered?.();
@@ -102,7 +104,9 @@ export const useFloating = ({
     _isOpen.current = false;
 
     await Promise.all([
-      Promise.try(() => onExit?.()).catch(() => null),
+      Promise.resolve()
+        .then(() => onExit?.())
+        .catch(() => null),
       animate(_floatable, { opacity: 0 }, { duration: 0.2 }).then(() => {
         _floatable.style.display = "none";
       }),

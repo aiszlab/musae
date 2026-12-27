@@ -81,7 +81,7 @@ const Field = <T extends FieldsValue, FieldKey extends keyof T>({
       className={classNames.item}
       supporting={
         <>
-          {!!supporting && <Supporting>{supporting}</Supporting>}
+          {!isInvalid && !!supporting && <Supporting>{supporting}</Supporting>}
           <AnimatePresence mode="wait">{isInvalid && <Error>{error}</Error>}</AnimatePresence>
         </>
       }

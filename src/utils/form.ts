@@ -224,7 +224,8 @@ export class Form<T extends FieldsValue> {
         // validate result
         const error = await Promise.race(
           rules.map(async ({ validate, message }) => {
-            return await Promise.try(() => validate(this.#state.value?.[name]) ?? null)
+            return await Promise.resolve()
+              .then(() => validate(this.#state.value?.[name]) ?? null)
               .catch((error: ReactNode) => {
                 console.error(error);
                 return false;
