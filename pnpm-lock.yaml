@@ -12,8 +12,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@aiszlab/relax':
-        specifier: 2.1.3-beta.10
-        version: 2.1.3-beta.10(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: 3.1.0-beta.1
+        version: 3.1.0-beta.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@babel/runtime':
         specifier: ^7.28.6
         version: 7.28.6
@@ -205,11 +205,11 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@aiszlab/relax@2.1.3-beta.10':
-    resolution: {integrity: sha512-rNTG2sj6C5XNQcqfJw7nYbVI56zRKMBm8QVR+Ic7CLqcGwy+m7I+Hd+dRxZCk5NyzegPHjPX7+8M2FX2boP2TA==}
+  '@aiszlab/relax@3.1.0-beta.1':
+    resolution: {integrity: sha512-J2Q/Ylh7I6CRDenmbkTrg8fj9YKmALHIeHCk1ofralyZBGrPRX+Vau8PgdMenDUYdMthcGL6l+Pn+BM4RqImtQ==}
     peerDependencies:
-      react: '>=18'
-      react-dom: '>=18'
+      react: '>=19'
+      react-dom: '>=19'
 
   '@asamuzakjp/css-color@3.2.0':
     resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
@@ -834,6 +834,10 @@ packages:
 
   '@babel/runtime@7.28.6':
     resolution: {integrity: sha512-05WQkdpL9COIMz4LjTxGpPNCdlpyimKppYNoJ5Di5EUObifl8t4tuLuUBBZEpoLYOmfvIWrsp9fCl0HoPRVTdA==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/runtime@7.29.20':
+    resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.28.6':
@@ -3890,6 +3894,9 @@ packages:
   react-is@19.2.4:
     resolution: {integrity: sha512-W+EWGn2v0ApPKgKKCy/7s7WHXkboGcsrXE+2joLyVxkbyVQfO3MUEaUQDHoSmb8TFFrSKYa9mw64WZHNHSDzYA==}
 
+  react-is@19.3.1:
+    resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
+
   react@19.2.4:
     resolution: {integrity: sha512-9nfp2hYpCwOjAN+8TZFGhtWEwgvWHXqESH8qT89AT/lWklpLON22Lc8pEtnpsZz7VmawabSU0gCjnj8aC0euHQ==}
     engines: {node: '>=0.10.0'}
@@ -4540,12 +4547,12 @@ snapshots:
       react-is: 19.2.4
       rxjs: 7.8.2
 
-  '@aiszlab/relax@2.1.3-beta.10(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+  '@aiszlab/relax@3.1.0-beta.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
-      '@babel/runtime': 7.28.6
+      '@babel/runtime': 7.29.20
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
-      react-is: 19.2.4
+      react-is: 19.3.1
       rxjs: 7.8.2
 
   '@asamuzakjp/css-color@3.2.0':
@@ -5346,6 +5353,8 @@ snapshots:
       - supports-color
 
   '@babel/runtime@7.28.6': {}
+
+  '@babel/runtime@7.29.20': {}
 
   '@babel/template@7.28.6':
     dependencies:
@@ -8849,6 +8858,8 @@ snapshots:
   react-is@18.3.1: {}
 
   react-is@19.2.4: {}
+
+  react-is@19.3.1: {}
 
   react@19.2.4: {}
 

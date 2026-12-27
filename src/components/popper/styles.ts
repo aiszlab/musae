@@ -28,8 +28,6 @@ const dropdown = $create({
 
     // animation
     willChange: "opacity",
-    transitionProperty: "opacity",
-    transitionDuration: "0.1s",
 
     // default hidden
     display: "none",
