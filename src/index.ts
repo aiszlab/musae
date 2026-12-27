@@ -10,6 +10,7 @@ export { Input } from "./components/input";
 export { Select } from "./components/select";
 export { Cascader } from "./components/cascader";
 export { Button } from "./components/button";
+export { SegmentedButton } from "./components/segmented-button";
 export { Switch } from "./components/switch";
 export { Radio } from "./components/radio";
 export { Checkbox } from "./components/checkbox";
