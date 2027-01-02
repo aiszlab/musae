@@ -45,17 +45,17 @@ export const useSelectedValue = <T extends ValueOrValues = ValueOrValues>({
     [value, readableOptions],
   );
 
-  const change = useEvent((key: Key, close?: VoidFunction) => {
+  const change = useEvent((key: Key, preserveKeyword?: boolean) => {
     // convert to complex value
     const _value = {
       value: key,
       label: readableOptions.get(key) ?? key.toString(),
     };
 
-    // 单选模式下，点击选项直接关闭下拉菜单
+    // 单选模式下，点击选项直接选中
     // 如果点击的选项已经被选中，则不执行任何操作
     if (!mode) {
-      close?.();
+      if (!preserveKeyword) clearKeyword();
 
       if (readableValues.has(_value.value)) {
         return;
@@ -82,7 +82,7 @@ export const useSelectedValue = <T extends ValueOrValues = ValueOrValues>({
         : Array.from(next.keys())
     ) as T;
 
-    clearKeyword();
+    if (!preserveKeyword) clearKeyword();
     setValue(_changedValues);
     onChange?.(_changedValues);
   });

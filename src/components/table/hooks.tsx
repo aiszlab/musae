@@ -66,7 +66,6 @@ export const useColumns = <T,>({
     return [
       helper.current.display({
         id: EXPAND_COLUMN_ID,
-        header: null,
         cell: ({ row }) =>
           row.getCanExpand() ? (
             <Button

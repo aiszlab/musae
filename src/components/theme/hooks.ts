@@ -1,5 +1,5 @@
 import { MouseEvent, createContext, useContext, useMemo, useRef, useState } from "react";
-import type { Palette, ContextValue, Theme, Mode, ToggleOptions } from "../../types/theme";
+import type { Palette, ContextValue, Mode, ToggleOptions } from "../../types/theme";
 import { toColorRoles } from "../../utils/color-role";
 import { isFunction, useEvent, useMounted } from "@aiszlab/relax";
 import { create as $create, props as $props } from "@stylexjs/stylex";
@@ -184,7 +184,7 @@ export const useSwitchable = ({
   theme,
   defaultMode = "light",
 }: {
-  theme: Theme;
+  theme: { palette: Palette };
   defaultMode?: Mode;
 }) => {
   const [mode, setMode] = useState<Mode>(defaultMode);

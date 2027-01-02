@@ -1,9 +1,10 @@
 import styles from "./styles";
-import React, { forwardRef } from "react";
+import React, { forwardRef, type FocusEvent, type MouseEvent } from "react";
 import type { SelectorProps } from "../../types/select";
 import type { InputRef } from "../../types/input";
 import { Tag } from "../tag";
 import { Input } from "../input";
+import { useEvent } from "@aiszlab/relax";
 import { props as $props } from "@stylexjs/stylex";
 import { IconClose } from "../icon/icons";
 import { isMultiple } from "./utils";
@@ -23,6 +24,7 @@ const Selector = forwardRef<InputRef, SelectorProps>(
       onClear,
       onClick,
       placeholder,
+      label,
       disabled = false,
       invalid = false,
     },
@@ -32,10 +34,20 @@ const Selector = forwardRef<InputRef, SelectorProps>(
     const selectedValue = Array.from(value.values()).join(",");
 
     // on user search input, trigger the search callback
-    const search = (nextKeyword: string) => {
+    const search = useEvent((nextKeyword: string) => {
       onOpen();
       onSearch(nextKeyword);
-    };
+    });
+
+    const blur = useEvent((event: FocusEvent<HTMLInputElement>) => {
+      onBlur?.(event);
+      onClose?.();
+    });
+
+    const clear = useEvent((event: MouseEvent<HTMLSpanElement>) => {
+      event.stopPropagation();
+      onClear?.();
+    });
 
     const styled = {
       input: $props(styles.selector.input),
@@ -63,30 +75,18 @@ const Selector = forwardRef<InputRef, SelectorProps>(
         ref={ref}
         value={searchable ? keyword : multiple ? "" : selectedValue}
         placeholder={searchable && !multiple ? selectedValue || placeholder : placeholder}
+        label={label}
         className={styled.input.className}
         style={styled.input.style}
         onChange={searchable ? search : undefined}
         onClick={onClick}
         onInputorClick={onClick}
-        onBlur={(event) => {
-          onBlur?.(event);
-          onClose();
-        }}
+        onBlur={blur}
         readOnly={!searchable}
         disabled={disabled}
         invalid={invalid}
         leading={selections}
-        trailing={
-          !!onClear &&
-          !disabled && (
-            <IconClose
-              onClick={(event) => {
-                event.stopPropagation();
-                onClear();
-              }}
-            />
-          )
-        }
+        trailing={!!onClear && !disabled && <IconClose onClick={clear} />}
       />
     );
   },

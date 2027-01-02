@@ -57,6 +57,7 @@ const Input = forwardRef<InputRef, InputProps>(
 
     // controlled value
     const [_value, _setValue] = useControlledState<string>(valueInProps, { defaultState: "" });
+    const hasFloatingLabel = hasPlaceholder || !!_value;
 
     useImperativeHandle<InputRef, InputRef>(
       ref,
@@ -114,8 +115,8 @@ const Input = forwardRef<InputRef, InputProps>(
         !!trailing && styles.input.hasTrailing,
         disabled && styles.input.disabled,
       ),
-      leading: $props(styles.leading.base),
-      trailing: $props(styles.trailing.base),
+      leading: $props(styles.leading.base, invalid && styles.leading.invalid),
+      trailing: $props(styles.trailing.base, invalid && styles.trailing.invalid),
       outline: $props(styles.outline.base),
       outlineLeading: $props(
         styles.outlineLeading.base,
@@ -126,7 +127,7 @@ const Input = forwardRef<InputRef, InputProps>(
         styles.outlineNotch.base,
         $body.small,
         !!label && styles.outlineNotch.withLabel,
-        hasPlaceholder && !!label && styles.outlineNotch.withLabelAndPlaceholder,
+        hasFloatingLabel && !!label && styles.outlineNotch.withLabelAndPlaceholder,
         disabled && styles.outlineNotch.disabled,
         invalid && styles.outlineNotch.invalid,
       ),
@@ -137,7 +138,7 @@ const Input = forwardRef<InputRef, InputProps>(
       ),
       floatingLabel: $props(
         styles.floatingLabel.base,
-        hasPlaceholder && styles.floatingLabel.placeholder,
+        hasFloatingLabel && styles.floatingLabel.placeholder,
         disabled && styles.floatingLabel.disabled,
         invalid && styles.floatingLabel.invalid,
       ),

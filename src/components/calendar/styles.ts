@@ -155,6 +155,19 @@ const levels = $create({
   },
 });
 
+const grid = $create({
+  cell: {
+    height: sizes.xlarge,
+    width: sizes.xxxxxxlarge,
+    padding: spacing.none,
+    textAlign: "center",
+  },
+
+  trigger: {
+    width: sizes.full,
+  },
+});
+
 const styles = {
   calendar,
   hooks,
@@ -164,6 +177,7 @@ const styles = {
   month,
   legend,
   levels,
+  grid,
 };
 
 export default styles;

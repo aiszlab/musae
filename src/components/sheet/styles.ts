@@ -71,7 +71,8 @@ const panel = $create({
   },
 
   fullscreen: {
-    "@media (max-width: 904px)": {
+    // Keep in sync with `breakpoints.compact`; StyleX requires a literal media query key.
+    "@media (max-width: 599.98px)": {
       width: "100vw",
       height: "100vh",
       borderTopLeftRadius: 0,

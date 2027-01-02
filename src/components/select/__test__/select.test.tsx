@@ -1,11 +1,9 @@
 import "@testing-library/jest-dom";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import React from "react";
 import { Select } from "..";
 import type { Option } from "../../../types/option";
-
-Promise.try ??= ((callback: () => unknown) =>
-  Promise.resolve().then(callback)) as PromiseConstructor["try"];
+import { breakpoints } from "../../theme/tokens.stylex";
 
 describe("Select", () => {
   test("uses Input as its only visible input appearance", () => {
@@ -24,6 +22,12 @@ describe("Select", () => {
 
     expect(screen.getByRole("textbox")).toHaveValue("One");
     expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+  });
+
+  test("renders a floating label associated with the input", () => {
+    render(<Select label="利率模式" options={[{ value: "one", label: "One" }]} />);
+
+    expect(screen.getByLabelText("利率模式")).toBe(screen.getByRole("textbox"));
   });
 
   test("renders multiple selections inside Input", () => {
@@ -230,6 +234,270 @@ describe("Select", () => {
     fireEvent.click(inputor!);
 
     expect(document.querySelector(".musae-dropdown")).not.toBeInTheDocument();
-    expect(inputor).toHaveClass("styles__root.disabled", "styles__root.invalid");
+    expect(input).toBeDisabled();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+  });
+});
+
+const originalMatchMedia = globalThis.matchMedia;
+
+const setCompactViewport = () => {
+  Object.defineProperty(globalThis, "matchMedia", {
+    writable: true,
+    configurable: true,
+    value: jest.fn((query: string) => ({
+      matches: query === breakpoints.compact,
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    })),
+  });
+};
+
+const findSheet = async () => {
+  let sheet: HTMLElement | null = null;
+  await waitFor(() => {
+    sheet = document.querySelector<HTMLElement>(".musae-bottom-sheet");
+    expect(sheet).toBeInTheDocument();
+    expect(sheet).toHaveStyle({ display: "block" });
+  });
+  return sheet!;
+};
+
+afterEach(() => {
+  Object.defineProperty(globalThis, "matchMedia", {
+    writable: true,
+    configurable: true,
+    value: originalMatchMedia,
+  });
+});
+
+describe("Select on compact viewports", () => {
+  beforeEach(() => {
+    setCompactViewport();
+  });
+
+  it("opens a bottom sheet instead of the dropdown", async () => {
+    render(<Select options={[{ value: "one", label: "One" }]} />);
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+
+    expect(within(sheet).getByText("One")).toBeInTheDocument();
+    expect(document.querySelector(".musae-dropdown")).not.toBeInTheDocument();
+  });
+
+  it("selects a single option, updates the value and closes the sheet", async () => {
+    const onChange = jest.fn();
+    render(<Select options={[{ value: "one", label: "One" }]} onChange={onChange} />);
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+    fireEvent.click(within(sheet).getByRole("menuitem").querySelector(".musae-menu__item")!);
+
+    expect(onChange).toHaveBeenCalledWith("one");
+    expect(screen.getByRole("textbox")).toHaveValue("One");
+    await waitFor(() => {
+      expect(document.querySelector(".musae-bottom-sheet")).toHaveStyle({ display: "none" });
+    });
+  });
+
+  it("keeps the sheet open and toggles selections in multiple mode, then closes from confirm", async () => {
+    const onChange = jest.fn();
+    render(
+      <Select
+        mode="multiple"
+        options={[
+          { value: "one", label: "One" },
+          { value: "two", label: "Two" },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+    const menuItems = within(sheet).getAllByRole("menuitem");
+
+    fireEvent.click(menuItems[0].querySelector(".musae-menu__item")!);
+    expect(onChange).toHaveBeenLastCalledWith(["one"]);
+    expect(document.querySelector(".musae-bottom-sheet")).toBeInTheDocument();
+
+    fireEvent.click(menuItems[1].querySelector(".musae-menu__item")!);
+    expect(onChange).toHaveBeenLastCalledWith(["one", "two"]);
+
+    fireEvent.click(within(sheet).getByRole("button", { name: "Done" }));
+    await waitFor(() => {
+      expect(document.querySelector(".musae-bottom-sheet")).toHaveStyle({ display: "none" });
+    });
+  });
+
+  it("renders the label as the sheet title and closes from the close button", async () => {
+    render(<Select label="目标贷款" options={[{ value: "one", label: "One" }]} />);
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+
+    expect(within(sheet).getByText("目标贷款")).toBeInTheDocument();
+
+    fireEvent.click(within(sheet).getByRole("button", { name: "Close" }));
+    await waitFor(() => {
+      expect(document.querySelector(".musae-bottom-sheet")).toHaveStyle({ display: "none" });
+    });
+  });
+
+  it("renders the trigger as read-only and searches from the sheet input in searchable mode", async () => {
+    const onSearch = jest.fn();
+    render(
+      <Select
+        searchable
+        onSearch={onSearch}
+        options={[
+          { value: "apple", label: "Apple" },
+          { value: "banana", label: "Banana" },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("textbox");
+    expect(trigger).toHaveAttribute("readonly");
+
+    fireEvent.click(trigger);
+    const sheet = await findSheet();
+    const searchInput = within(sheet).getByPlaceholderText("Search");
+
+    fireEvent.change(searchInput, { target: { value: "ap" } });
+
+    expect(onSearch).toHaveBeenCalledWith("ap");
+    expect(within(sheet).getByText("Apple")).toBeInTheDocument();
+    expect(within(sheet).queryByText("Banana")).not.toBeInTheDocument();
+  });
+
+  it("preserves the keyword while toggling options in multiple mode and clears it on close", async () => {
+    render(
+      <Select
+        searchable
+        mode="multiple"
+        options={[
+          { value: "apple", label: "Apple" },
+          { value: "apricot", label: "Apricot" },
+        ]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+    const searchInput = within(sheet).getByPlaceholderText("Search") as HTMLInputElement;
+
+    fireEvent.change(searchInput, { target: { value: "ap" } });
+    fireEvent.click(within(sheet).getByText("Apple"));
+
+    expect(searchInput).toHaveValue("ap");
+    expect(within(sheet).getByText("Apricot")).toBeInTheDocument();
+
+    fireEvent.click(within(sheet).getByRole("button", { name: "Done" }));
+    await waitFor(() => {
+      expect(document.querySelector(".musae-bottom-sheet")).toHaveStyle({ display: "none" });
+    });
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const reopened = await findSheet();
+    expect(within(reopened).getByPlaceholderText("Search")).toHaveValue("");
+  });
+
+  it("clears the keyword after selecting a keyword-generated tag and keeps it for existing options", async () => {
+    const onChange = jest.fn();
+    render(
+      <Select
+        searchable
+        mode="tags"
+        options={[{ value: "react", label: "React" }]}
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+    const searchInput = within(sheet).getByPlaceholderText("Search") as HTMLInputElement;
+
+    fireEvent.change(searchInput, { target: { value: "vue" } });
+    fireEvent.click(within(sheet).getByText("vue"));
+    expect(onChange).toHaveBeenLastCalledWith(["vue"]);
+    expect(searchInput).toHaveValue("");
+
+    fireEvent.change(searchInput, { target: { value: "re" } });
+    fireEvent.click(within(sheet).getByText("React"));
+    expect(searchInput).toHaveValue("re");
+  });
+
+  it("clears the value from the sheet header without closing the sheet", async () => {
+    const onClear = jest.fn();
+    render(<Select onClear={onClear} options={[{ value: "one", label: "One" }]} />);
+
+    fireEvent.click(screen.getByRole("textbox"));
+    let sheet = await findSheet();
+    fireEvent.click(within(sheet).getByRole("menuitem").querySelector(".musae-menu__item")!);
+    await waitFor(() => {
+      expect(document.querySelector(".musae-bottom-sheet")).toHaveStyle({ display: "none" });
+    });
+
+    fireEvent.click(screen.getByRole("textbox"));
+    sheet = await findSheet();
+    fireEvent.click(within(sheet).getByRole("button", { name: "Clear" }));
+
+    expect(onClear).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(document.querySelector(".musae-bottom-sheet")).toBeInTheDocument();
+  });
+
+  it("switches presentation while open when the viewport crosses the breakpoint", async () => {
+    let currentCompact = true;
+    const listeners = new Map<string, Set<(event: MediaQueryListEvent) => void>>();
+    const matchMedia = jest.fn((query: string) => {
+      const set = listeners.get(query) ?? new Set<(event: MediaQueryListEvent) => void>();
+      listeners.set(query, set);
+
+      return {
+        get matches() {
+          return currentCompact && query === breakpoints.compact;
+        },
+        media: query,
+        addEventListener: jest.fn((_type: string, listener: (event: MediaQueryListEvent) => void) =>
+          set.add(listener),
+        ),
+        removeEventListener: jest.fn(
+          (_type: string, listener: (event: MediaQueryListEvent) => void) => set.delete(listener),
+        ),
+      };
+    });
+    Object.defineProperty(globalThis, "matchMedia", {
+      writable: true,
+      configurable: true,
+      value: matchMedia,
+    });
+
+    render(<Select options={[{ value: "one", label: "One" }]} />);
+
+    fireEvent.click(screen.getByRole("textbox"));
+    const sheet = await findSheet();
+    expect(within(sheet).getByText("One")).toBeInTheDocument();
+
+    act(() => {
+      currentCompact = false;
+      listeners.forEach((set, query) => {
+        const event = {
+          matches: currentCompact && query === breakpoints.compact,
+          media: query,
+        } as MediaQueryListEvent;
+        set.forEach((listener) => listener(event));
+      });
+    });
+
+    await waitFor(() => {
+      expect(document.querySelector(".musae-dropdown")).toBeInTheDocument();
+    });
+    expect(
+      within(document.querySelector<HTMLElement>(".musae-dropdown")!).getByText("One"),
+    ).toBeInTheDocument();
   });
 });

@@ -12,8 +12,6 @@
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "skipLibCheck": true,
-    "rootDir": ".",
-    "baseUrl": ".",
-    "ignoreDeprecations": "6.0"
+    "rootDir": "."
   }
 }

@@ -1,8 +1,13 @@
 import type { MouseEvent, ReactNode } from "react";
+import type { DeepPartial } from "@aiszlab/relax/types";
 import type { toColorRoles } from "../utils/color-role";
 
+/**
+ * @zh 主题配置，可只提供需要覆盖的调色板色阶，其余部分与默认主题合并
+ * @en theme configuration; only the palette stops to override are required, the rest merge with the default theme
+ */
 export type Theme = {
-  palette: Palette;
+  palette: DeepPartial<Palette>;
 };
 
 export type Mode = "light" | "dark";

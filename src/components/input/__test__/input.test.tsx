@@ -61,28 +61,72 @@ describe("leading and trailing wrappers", () => {
   });
 });
 
-describe("invalid state", () => {
-  test("keeps the error ring on the root without a label", () => {
-    const { container } = render(<Input invalid />);
+describe("floating label", () => {
+  test("floats the label and opens the notch when the input has a value", () => {
+    const { container } = render(
+      <Input label="起贷年月" value="2026-12" readOnly onChange={() => {}} />,
+    );
 
-    expect(container.querySelector(".musae-input__inputor")).toHaveClass("styles__root.invalid");
+    expect(container.querySelector("label")).toHaveClass("styles__floatingLabel.placeholder");
+    expect(container.querySelector(".musae-notched-outline__notch")).toHaveClass(
+      "styles__outlineNotch.withLabelAndPlaceholder",
+    );
+  });
+
+  test("keeps the label resting when the input is empty", () => {
+    const { container } = render(<Input label="起贷年月" value="" onChange={() => {}} />);
+
+    expect(container.querySelector("label")).not.toHaveClass("styles__floatingLabel.placeholder");
+  });
+});
+
+describe("invalid state", () => {
+  test("applies the error color to the outline without a label", () => {
+    const { container, getByRole } = render(<Input invalid />);
+
+    expect(getByRole("textbox")).toHaveAttribute("aria-invalid", "true");
+    expect(container.querySelector(".musae-notched-outline__leading")).toHaveClass(
+      "styles__outlineLeading.invalid",
+    );
+    expect(container.querySelector(".musae-notched-outline__notch")).toHaveClass(
+      "styles__outlineNotch.invalid",
+    );
+    expect(container.querySelector(".musae-notched-outline__trailing")).toHaveClass(
+      "styles__outlineTrailing.invalid",
+    );
   });
 
   test("applies the error color to outline segments and label when labeled", () => {
     const { container } = render(<Input invalid label="Email" placeholder="name@example.com" />);
     const inputor = container.querySelector(".musae-input__inputor")!;
 
-    expect(inputor).not.toHaveClass("styles__root.invalid");
     expect(inputor.querySelector(".musae-notched-outline__leading")).toHaveClass(
       "styles__outlineLeading.invalid",
     );
     expect(inputor.querySelector(".musae-notched-outline__notch")).toHaveClass(
       "styles__outlineNotch.invalid",
-      "styles__outlineNotch.labeledAndHasPlaceholder",
+      "styles__outlineNotch.withLabelAndPlaceholder",
     );
     expect(inputor.querySelector(".musae-notched-outline__trailing")).toHaveClass(
       "styles__outlineTrailing.invalid",
     );
     expect(inputor.querySelector("label")).toHaveClass("styles__floatingLabel.invalid");
+  });
+
+  test("applies the error color to leading and trailing content when invalid", () => {
+    const { container } = render(
+      <Input
+        invalid
+        leading={<span>L</span>}
+        trailing={<span>T</span>}
+      />,
+    );
+
+    expect(container.getElementsByClassName("styles__leading.base")[0]).toHaveClass(
+      "styles__leading.invalid",
+    );
+    expect(container.getElementsByClassName("styles__trailing.base")[0]).toHaveClass(
+      "styles__trailing.invalid",
+    );
   });
 });

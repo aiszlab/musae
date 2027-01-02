@@ -12,6 +12,9 @@ import { useTagOptions } from "./hooks/use-tag-options";
 import { useSelectedValue } from "./hooks/use-selected-value";
 import { useOptions } from "./hooks/use-options";
 import type { InputRef } from "../../types/input";
+import type { Key } from "react";
+import { useWindowSizeClass } from "../../hooks/use-window-size-class";
+import { isMultiple } from "./utils";
 
 const Select = <T extends ValueOrValues = ValueOrValues>({
   mode,
@@ -27,11 +30,14 @@ const Select = <T extends ValueOrValues = ValueOrValues>({
   onBlur,
   invalid = false,
   placeholder,
+  label,
   onClear,
   disabled = false,
 }: SelectProps<T>) => {
   const classNames = useClassNames(CLASS_NAMES);
+  const isCompact = useWindowSizeClass() === "compact";
   const searchable = _searchable || mode === "tags";
+  const multiple = isMultiple(mode);
 
   const {
     menuItems: _menuItems,
@@ -71,19 +77,35 @@ const Select = <T extends ValueOrValues = ValueOrValues>({
 
   return (
     <Picker<InputRef>
-      pickable={({ close, isOpen }) => (
-        <Selections
-          isOpen={isOpen}
-          items={menuItems}
-          onSelect={(key) => {
-            change(key, close);
-          }}
-          selectedKeys={selectedKeys}
-        />
-      )}
+      pickable={({ close, isOpen }) => {
+        const select = (key: Key) => {
+          const preserveKeyword =
+            isCompact && !!mode && (mode === "tags" ? _readableOptions.has(key) : true);
+          change(key, preserveKeyword);
+          if (!mode) close();
+        };
+
+        return (
+          <Selections
+            isOpen={isOpen}
+            items={menuItems}
+            selectedKeys={selectedKeys}
+            onSelect={select}
+            title={label ?? placeholder}
+            multiple={multiple}
+            searchable={searchable}
+            keyword={keyword}
+            onSearch={search}
+            onClear={onClear ? clear : void 0}
+            onClose={() => {
+              clearKeyword();
+              close();
+            }}
+          />
+        );
+      }}
       pickableClassName={styled.pickable.className}
       pickableStyle={styled.pickable.style}
-      onPopperExite={clearKeyword}
     >
       {({ open, toggle, close, triggerRef }) => (
         <Selector
@@ -91,21 +113,28 @@ const Select = <T extends ValueOrValues = ValueOrValues>({
           style={style}
           value={readableValues}
           mode={mode}
-          searchable={searchable}
+          searchable={isCompact ? false : searchable}
           ref={triggerRef}
           keyword={keyword}
-          onSearch={(keyword) => {
-            search(keyword);
-          }}
+          onSearch={search}
           onChange={change}
           onBlur={onBlur}
-          onClose={close}
+          onClose={
+            isCompact
+              ? void 0
+              : () => {
+                  clearKeyword();
+                  close();
+                }
+          }
           onOpen={open}
           onClear={onClear ? clear : void 0}
           placeholder={placeholder}
+          label={label}
           disabled={disabled}
           invalid={invalid}
           onClick={() => {
+            clearKeyword();
             toggle();
           }}
         />

@@ -22,6 +22,7 @@ const Item = <T extends FieldsValue, FieldKey extends keyof T>({
     return (
       <Field<T, FieldKey>
         {...props}
+        supporting={supporting}
         className={className}
         style={style}
         name={props.name}

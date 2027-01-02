@@ -74,6 +74,10 @@ const leading = $create({
     display: "inline-flex",
     alignItems: "center",
   },
+
+  invalid: {
+    color: "var(--color-error)" satisfies ThemeColorVariable,
+  },
 });
 
 const trailing = $create({
@@ -83,6 +87,10 @@ const trailing = $create({
     insetInlineEnd: spacing.large,
     display: "inline-flex",
     alignItems: "center",
+  },
+
+  invalid: {
+    color: "var(--color-error)" satisfies ThemeColorVariable,
   },
 });
 

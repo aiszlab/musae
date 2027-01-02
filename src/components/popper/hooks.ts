@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { DropdownProps, PopperProps } from "../../types/popper";
-import { animate } from "motion/react";
 import { isFunction, useEvent } from "@aiszlab/relax";
+import { animate } from "motion/react";
 import {
   arrow,
   autoUpdate,
@@ -81,10 +81,11 @@ export const useFloating = ({
 
     _isOpen.current = true;
     _floatable.style.display = "flex";
-    _floatable.style.opacity = "0";
 
     await Promise.all([
-      Promise.try(() => onEnter?.()).catch(() => null),
+      Promise.resolve()
+        .then(() => onEnter?.())
+        .catch(() => null),
       animate(_floatable, { opacity: 1 }, { duration: 0.2 }),
     ]);
     await onEntered?.();
@@ -102,7 +103,9 @@ export const useFloating = ({
     _isOpen.current = false;
 
     await Promise.all([
-      Promise.try(() => onExit?.()).catch(() => null),
+      Promise.resolve()
+        .then(() => onExit?.())
+        .catch(() => null),
       animate(_floatable, { opacity: 0 }, { duration: 0.2 }).then(() => {
         _floatable.style.display = "none";
       }),
