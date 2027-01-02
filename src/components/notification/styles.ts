@@ -1,5 +1,5 @@
 import { create as $create } from "@stylexjs/stylex";
-import { duration, elevations, sizes, spacing, positions } from "../theme/tokens.stylex";
+import { elevations, sizes, spacing, positions } from "../theme/tokens.stylex";
 
 const notification = $create({
   base: {
@@ -10,8 +10,6 @@ const notification = $create({
     maxWidth: sizes.full,
     pointerEvents: "auto",
     overflow: "hidden",
-    transitionProperty: "margin-top, transform",
-    transitionDuration: duration.short,
     // hidden notification
     transform: "var(--placement)",
     opacity: 0,
