@@ -158,9 +158,22 @@ export const duration = defineVars({
 });
 
 /**
- * @zh 响应式断点。`mobile` 匹配宽度 < 905px 的视口。
- * @en Responsive breakpoints. `mobile` matches viewports narrower than 905px.
+ * @zh 响应式断点（Material Design 3 Window size classes）。值为媒体查询条件，
+ * 可直接传入 `matchMedia` / `useMediaQuery`；StyleX 样式中的媒体查询仍需直接书写字面量。
+ * @en Responsive breakpoints (Material Design 3 window size classes). Values are media query
+ * conditions that can be passed to `matchMedia` / `useMediaQuery`; StyleX styles still require
+ * literal media query keys.
  */
 export const breakpoints = {
-  mobile: "@media (max-width: 904px)",
-};
+  compact: "(max-width: 599.98px)",
+  medium: "(min-width: 600px) and (max-width: 839.98px)",
+  expanded: "(min-width: 840px) and (max-width: 1199.98px)",
+  large: "(min-width: 1200px) and (max-width: 1599.98px)",
+  extraLarge: "(min-width: 1600px)",
+} as const;
+
+/**
+ * @zh 窗口尺寸分级名称。
+ * @en Window size class name.
+ */
+export type Breakpoint = keyof typeof breakpoints;

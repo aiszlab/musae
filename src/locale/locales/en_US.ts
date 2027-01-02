@@ -68,6 +68,13 @@ const en_US: Locale = {
   "action-sheet": {
     cancel: "Cancel",
   },
+
+  select: {
+    search: "Search",
+    close: "Close",
+    confirm: "Done",
+    clear: "Clear",
+  },
 };
 
 export default en_US;

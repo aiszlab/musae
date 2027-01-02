@@ -65,4 +65,11 @@ export interface Locale {
   "action-sheet": {
     cancel: string;
   };
+
+  select: {
+    search: string;
+    close: string;
+    confirm: string;
+    clear: string;
+  };
 }

@@ -68,6 +68,13 @@ const zh_CN: Locale = {
   "action-sheet": {
     cancel: "取消",
   },
+
+  select: {
+    search: "搜索",
+    close: "关闭",
+    confirm: "完成",
+    clear: "清除",
+  },
 };
 
 export default zh_CN;

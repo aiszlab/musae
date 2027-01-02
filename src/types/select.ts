@@ -150,10 +150,10 @@ export type SelectorProps = ComponentProps &
     onChange: (key: Key) => void;
 
     /**
-     * @zh 关闭选择器弹层
-     * @en Close the selector popup
+     * @zh 失焦时的处理函数
+     * @en Handler invoked on blur
      */
-    onClose: () => void;
+    onClose?: () => void;
 
     /**
      * @zh 打开选择器弹层
@@ -196,4 +196,46 @@ export type SelectionsProps = {
    * @en Selected menu item keys
    */
   selectedKeys: MenuProps["selectedKeys"];
+
+  /**
+   * @zh 标题
+   * @en Title
+   */
+  title?: string;
+
+  /**
+   * @zh 是否多选
+   * @en Whether multiple selection is enabled
+   */
+  multiple: boolean;
+
+  /**
+   * @zh 是否可搜索
+   * @en Whether search is enabled
+   */
+  searchable: boolean;
+
+  /**
+   * @zh 用户正在搜索的关键词
+   * @en Keyword currently entered by the user
+   */
+  keyword: string;
+
+  /**
+   * @zh 搜索关键词变化时的处理函数
+   * @en Handler invoked when the search keyword changes
+   */
+  onSearch: (keyword: string) => void;
+
+  /**
+   * @zh 清除已选值的处理函数
+   * @en Handler invoked to clear selected values
+   */
+  onClear?: VoidFunction;
+
+  /**
+   * @zh 关闭选择器抽屉的处理函数
+   * @en Handler invoked to close the select sheet
+   */
+  onClose: VoidFunction;
 };

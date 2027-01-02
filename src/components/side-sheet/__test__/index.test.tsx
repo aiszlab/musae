@@ -197,7 +197,7 @@ describe("SideSheet", () => {
 
   it("renders modal type with fullscreen styles on mobile viewport", () => {
     matchMediaMock.mockImplementation((query: string) => ({
-      matches: query === "(max-width: 904px)",
+      matches: query === "(max-width: 599.98px)",
       media: query,
       onchange: null,
       addListener: jest.fn(),
@@ -215,7 +215,7 @@ describe("SideSheet", () => {
 
   it("renders standard type inline regardless of mobile viewport", () => {
     matchMediaMock.mockImplementation((query: string) => ({
-      matches: query === "(max-width: 904px)",
+      matches: query === "(max-width: 599.98px)",
       media: query,
       onchange: null,
       addListener: jest.fn(),
