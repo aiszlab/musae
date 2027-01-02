@@ -1,27 +1,118 @@
-import React, { useMemo } from "react";
+import React, { forwardRef, useEffect, useRef } from "react";
+import { isUndefined, useComposedRef } from "@aiszlab/relax";
 import { Input } from "../input";
-import { useEvent, useFocus } from "@aiszlab/relax";
-import { useValue } from "./hooks";
+import type { InputRef } from "../../types/input";
 import type { NumberInputProps } from "../../types/number-input";
+import { useNumberInput } from "./hooks";
+import { getLowerBound } from "./utils";
 
-const NumberInput = ({ value: __value, formatter: _formatter }: NumberInputProps) => {
-  const [isFocused, focusProps] = useFocus();
-  const { value: _value, change } = useValue({ value: __value });
+const NumberInput = forwardRef<InputRef, NumberInputProps>(
+  (
+    {
+      value,
+      defaultValue,
+      onChange,
+      min,
+      max,
+      step,
+      precision,
+      allowDecimal = true,
+      allowNegative = true,
+      formatter,
+      parser,
+      wheel = false,
+      disabled,
+      readOnly,
+      invalid,
+      label,
+      placeholder,
+      leading,
+      trailing,
+      onBlur,
+      onFocus,
+      onKeyDown,
+      ...inputProps
+    },
+    ref,
+  ) => {
+    const inputRef = useRef<InputRef>(null);
+    const composedRef = useComposedRef(ref, inputRef);
+    const {
+      displayValue,
+      numberValue,
+      isFocused,
+      decimalPrecision,
+      change,
+      focus,
+      blur,
+      keyDown,
+      increase,
+      decrease,
+    } = useNumberInput({
+      value,
+      defaultValue,
+      onChange,
+      min,
+      max,
+      step,
+      precision,
+      allowDecimal,
+      allowNegative,
+      formatter,
+      parser,
+      disabled,
+      readOnly,
+      onBlur,
+      onFocus,
+      onKeyDown,
+    });
 
-  // formatter
-  const formatter = useEvent((value?: string) => {
-    if (!_formatter) return _value;
-    formatter(value);
-  });
+    useEffect(() => {
+      if (!wheel || disabled || readOnly || !isFocused) return;
+      const element = inputRef.current?.contextElement;
+      if (!(element instanceof HTMLElement)) return;
+      const listener = (event: WheelEvent) => {
+        if (event.deltaY === 0) return;
+        event.preventDefault();
+        if (event.deltaY < 0) increase();
+        else decrease();
+      };
+      element.addEventListener("wheel", listener, { passive: false });
+      return () => element.removeEventListener("wheel", listener);
+    }, [wheel, disabled, readOnly, isFocused, increase, decrease]);
 
-  const value = useMemo(() => {
-    if (isFocused) {
-      return _value;
-    }
-    return formatter(_value);
-  }, [isFocused, formatter, _value]);
+    const decimalAllowed = isUndefined(decimalPrecision) || decimalPrecision > 0;
+    const ariaValueMin = isUndefined(min)
+      ? allowNegative
+        ? undefined
+        : 0
+      : getLowerBound(min, allowNegative);
 
-  return <Input type="number" value={value} onChange={change} {...focusProps} />;
-};
+    return (
+      <Input
+        {...inputProps}
+        ref={composedRef}
+        type="text"
+        label={label}
+        placeholder={placeholder}
+        disabled={disabled}
+        readOnly={readOnly}
+        invalid={invalid}
+        leading={leading}
+        trailing={trailing}
+        value={displayValue}
+        onChange={change}
+        onFocus={focus}
+        onBlur={blur}
+        onKeyDown={keyDown}
+        inputMode={decimalAllowed ? "decimal" : "numeric"}
+        role="spinbutton"
+        aria-valuemin={ariaValueMin}
+        aria-valuemax={max}
+        aria-valuenow={numberValue ?? undefined}
+      />
+    );
+  },
+);
 
 export default NumberInput;

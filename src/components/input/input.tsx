@@ -50,6 +50,7 @@ const Input = forwardRef<InputRef, InputProps>(
       "outline",
       "error",
       "on-surface-variant",
+      "on-error-container",
       ["on-surface", OPACITY.thickest],
       ["on-surface", OPACITY.medium],
       ["on-surface", OPACITY.thin],
@@ -104,7 +105,7 @@ const Input = forwardRef<InputRef, InputProps>(
 
     const styled = {
       root: $props(
-        $body.medium,
+        $body.large,
         styles.root.base,
         disabled && styles.root.disabled,
         !disabled && textFieldMarker,
@@ -115,11 +116,21 @@ const Input = forwardRef<InputRef, InputProps>(
         !!trailing && styles.input.hasTrailing,
         disabled && styles.input.disabled,
       ),
-      leading: $props(styles.leading.base, invalid && styles.leading.invalid),
-      trailing: $props(styles.trailing.base, invalid && styles.trailing.invalid),
+      leading: $props(
+        styles.leading.base,
+        disabled && styles.leading.disabled,
+        invalid && styles.leading.invalid,
+      ),
+      trailing: $props(
+        styles.trailing.base,
+        disabled && styles.trailing.disabled,
+        invalid && styles.trailing.invalid,
+      ),
       outline: $props(styles.outline.base),
       outlineLeading: $props(
         styles.outlineLeading.base,
+        !invalid && styles.outlineLeading.hover,
+        invalid && styles.outlineLeading.invalidHover,
         disabled && styles.outlineLeading.disabled,
         invalid && styles.outlineLeading.invalid,
       ),
@@ -128,11 +139,15 @@ const Input = forwardRef<InputRef, InputProps>(
         $body.small,
         !!label && styles.outlineNotch.withLabel,
         hasFloatingLabel && !!label && styles.outlineNotch.withLabelAndPlaceholder,
+        !invalid && styles.outlineNotch.hover,
+        invalid && styles.outlineNotch.invalidHover,
         disabled && styles.outlineNotch.disabled,
         invalid && styles.outlineNotch.invalid,
       ),
       outlineTrailing: $props(
         styles.outlineTrailing.base,
+        !invalid && styles.outlineTrailing.hover,
+        invalid && styles.outlineTrailing.invalidHover,
         disabled && styles.outlineTrailing.disabled,
         invalid && styles.outlineTrailing.invalid,
       ),
@@ -141,6 +156,7 @@ const Input = forwardRef<InputRef, InputProps>(
         hasFloatingLabel && styles.floatingLabel.placeholder,
         disabled && styles.floatingLabel.disabled,
         invalid && styles.floatingLabel.invalid,
+        invalid && styles.floatingLabel.invalidHover,
       ),
     };
 

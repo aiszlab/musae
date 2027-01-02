@@ -25,6 +25,15 @@ export interface InputProps
       | "onClick"
       | "maxLength"
       | "onKeyDown"
+      | "inputMode"
+      | "autoComplete"
+      | "autoFocus"
+      | "role"
+      | "onWheel"
+      | "aria-valuenow"
+      | "aria-valuemin"
+      | "aria-valuemax"
+      | "aria-valuetext"
     >,
     ComponentProps {
   /**

@@ -115,11 +115,7 @@ describe("invalid state", () => {
 
   test("applies the error color to leading and trailing content when invalid", () => {
     const { container } = render(
-      <Input
-        invalid
-        leading={<span>L</span>}
-        trailing={<span>T</span>}
-      />,
+      <Input invalid leading={<span>L</span>} trailing={<span>T</span>} />,
     );
 
     expect(container.getElementsByClassName("styles__leading.base")[0]).toHaveClass(
@@ -127,6 +123,58 @@ describe("invalid state", () => {
     );
     expect(container.getElementsByClassName("styles__trailing.base")[0]).toHaveClass(
       "styles__trailing.invalid",
+    );
+  });
+});
+
+describe("M3 states", () => {
+  test("uses body large typography on the root", () => {
+    const { container } = render(<Input />);
+    const inputor = container.querySelector(".musae-input__inputor")!;
+
+    expect(inputor).toHaveClass("styles__root.base", "theme__body.large");
+    expect(inputor).not.toHaveClass("theme__body.medium");
+  });
+
+  test("applies hover styles to outline and label for valid inputs", () => {
+    const { container } = render(<Input label="Email" />);
+
+    expect(container.querySelector(".musae-notched-outline__leading")).toHaveClass(
+      "styles__outlineLeading.hover",
+    );
+    expect(container.querySelector(".musae-notched-outline__notch")).toHaveClass(
+      "styles__outlineNotch.hover",
+    );
+    expect(container.querySelector(".musae-notched-outline__trailing")).toHaveClass(
+      "styles__outlineTrailing.hover",
+    );
+  });
+
+  test("applies error hover styles instead of normal hover while invalid", () => {
+    const { container } = render(<Input invalid label="Email" />);
+
+    expect(container.querySelector(".musae-notched-outline__leading")).toHaveClass(
+      "styles__outlineLeading.invalidHover",
+    );
+    expect(container.querySelector(".musae-notched-outline__leading")).not.toHaveClass(
+      "styles__outlineLeading.hover",
+    );
+    expect(container.querySelector(".musae-notched-outline__notch")).toHaveClass(
+      "styles__outlineNotch.invalidHover",
+    );
+    expect(container.querySelector("label")).toHaveClass("styles__floatingLabel.invalidHover");
+  });
+
+  test("dims leading and trailing content when disabled", () => {
+    const { container } = render(
+      <Input disabled leading={<span>L</span>} trailing={<span>T</span>} />,
+    );
+
+    expect(container.getElementsByClassName("styles__leading.base")[0]).toHaveClass(
+      "styles__leading.disabled",
+    );
+    expect(container.getElementsByClassName("styles__trailing.base")[0]).toHaveClass(
+      "styles__trailing.disabled",
     );
   });
 });

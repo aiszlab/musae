@@ -10,6 +10,7 @@ const root = $create({
     display: "inline-flex",
     alignItems: "center",
     cursor: "text",
+    color: "var(--color-on-surface)" satisfies ThemeColorVariable,
     borderRadius: sizes.xxxxxxxxxsmall,
     verticalAlign: "bottom",
     outline: sizes.none,
@@ -73,6 +74,11 @@ const leading = $create({
     insetInlineStart: spacing.large,
     display: "inline-flex",
     alignItems: "center",
+    color: "var(--color-on-surface-variant)" satisfies ThemeColorVariable,
+  },
+
+  disabled: {
+    color: "var(--color-on-surface-opacity-38)" satisfies ThemeColorVariable,
   },
 
   invalid: {
@@ -87,6 +93,11 @@ const trailing = $create({
     insetInlineEnd: spacing.large,
     display: "inline-flex",
     alignItems: "center",
+    color: "var(--color-on-surface-variant)" satisfies ThemeColorVariable,
+  },
+
+  disabled: {
+    color: "var(--color-on-surface-opacity-38)" satisfies ThemeColorVariable,
   },
 
   invalid: {
@@ -130,6 +141,22 @@ const outlineLeading = $create({
     },
   },
 
+  hover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        borderColor: "var(--color-on-surface)" satisfies ThemeColorVariable,
+      },
+    },
+  },
+
+  invalidHover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        borderColor: "var(--color-on-error-container)" satisfies ThemeColorVariable,
+      },
+    },
+  },
+
   disabled: {
     borderColor: "var(--color-on-surface-opacity-12)" satisfies ThemeColorVariable,
   },
@@ -170,6 +197,22 @@ const outlineTrailing = $create({
     },
   },
 
+  hover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        borderColor: "var(--color-on-surface)" satisfies ThemeColorVariable,
+      },
+    },
+  },
+
+  invalidHover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        borderColor: "var(--color-on-error-container)" satisfies ThemeColorVariable,
+      },
+    },
+  },
+
   disabled: {
     borderColor: "var(--color-on-surface-opacity-12)" satisfies ThemeColorVariable,
   },
@@ -205,6 +248,24 @@ const outlineNotch = $create({
     [$when.ancestor(":focus-within", textFieldMarker)]: {
       borderBlockWidth: sizes.xxxxxxxxxxsmall,
       borderColor: "var(--color-primary)" satisfies ThemeColorVariable,
+    },
+  },
+
+  hover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        borderColor: "var(--color-on-surface)" satisfies ThemeColorVariable,
+        color: "var(--color-on-surface)" satisfies ThemeColorVariable,
+      },
+    },
+  },
+
+  invalidHover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        borderColor: "var(--color-on-error-container)" satisfies ThemeColorVariable,
+        color: "var(--color-on-error-container)" satisfies ThemeColorVariable,
+      },
     },
   },
 
@@ -261,6 +322,14 @@ const floatingLabel = $create({
 
     [$when.ancestor(":focus-within", textFieldMarker)]: {
       color: "var(--color-error)" satisfies ThemeColorVariable,
+    },
+  },
+
+  invalidHover: {
+    [$when.ancestor(":hover:not(:focus-within)", textFieldMarker)]: {
+      "@media (hover: hover)": {
+        color: "var(--color-on-error-container)" satisfies ThemeColorVariable,
+      },
     },
   },
 
