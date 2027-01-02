@@ -1,5 +1,6 @@
 import styles from "./styles";
 import React from "react";
+import { props as $props } from "@stylexjs/stylex";
 import { useClassNames } from "../../hooks/use-class-names";
 import { stringify } from "@aiszlab/relax/class-name";
 import { Image } from "../image";
@@ -14,10 +15,10 @@ const Guideline = ({ figure, caption, recommend = true, className, style }: Guid
   const [locale] = useLocale("guideline");
 
   const styled = {
-    guideline: stylex.props(styles.guideline),
-    figure: stylex.props(styles.figure),
-    label: stylex.props(styles.label, recommend && styles.recommend),
-    caption: stylex.props(styles.caption),
+    guideline: $props(styles.guideline),
+    figure: $props(styles.figure),
+    label: $props(styles.label, recommend && styles.recommend),
+    caption: $props(styles.caption),
   };
 
   return (

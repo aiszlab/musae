@@ -17,25 +17,25 @@ const Loading = ({
   const classNames = useClassNames(CLASS_NAMES);
   const circles = {
     top: {
-      ...$props(styles.circle, styles.top),
+      ...$props(styles.circle, styles.loading_top),
       cx: "120",
       cy: "120",
       r: "105",
     },
     bottom: {
-      ...$props(styles.circle, styles.bottom),
+      ...$props(styles.circle, styles.loading_bottom),
       cx: "120",
       cy: "120",
       r: "35",
     },
     left: {
-      ...$props(styles.circle, styles.left),
+      ...$props(styles.circle, styles.loading_left),
       cx: "85",
       cy: "120",
       r: "70",
     },
     right: {
-      ...$props(styles.circle, styles.right),
+      ...$props(styles.circle, styles.loading_right),
       cx: "155",
       cy: "120",
       r: "70",

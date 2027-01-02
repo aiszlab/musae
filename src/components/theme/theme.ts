@@ -130,7 +130,7 @@ export const $label = create({
  * @description scrollbar
  */
 export const $scrollbar = create({
-  default: {
+  base: {
     scrollbarWidth: "thin",
     scrollbarColor: "var(--color-scrollbar-thumb, #eaeaea) transparent",
   },

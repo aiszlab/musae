@@ -75,9 +75,12 @@ const Item = ({
         <IconMoreHoriz role="separator" />
 
         {/* hovered icon */}
-        {createElement(isMorePrev ? KeyboardDoubleArrowLeft : KeyboardDoubleArrowRight, {
-          role: "button",
-        })}
+        {createElement(
+          isMorePrev ? IconKeyboardDoubleArrowLeft : IconKeyboardDoubleArrowRight,
+          {
+            role: "button",
+          },
+        )}
       </IconButton>
     );
   }

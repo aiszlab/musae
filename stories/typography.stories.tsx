@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Typography } from "../dist";
 import React from "react";
 
-const meta: Meta<typeof Typography> = {
+const meta: Meta<typeof Typography.Display> = {
   title: "typography",
-  component: Typography,
+  component: Typography.Display,
   parameters: {},
   tags: ["autodocs"],
 };

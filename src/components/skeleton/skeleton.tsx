@@ -15,7 +15,7 @@ const Skeleton = ({ animation = true, className, style, children }: SkeletonProp
     ["shadow", OPACITY.thick],
   ]);
 
-  const styled = $props(styles.skeleton, animation && styles.animation);
+  const styled = $props(styles.skeleton, animation && styles.skeleton_animation);
 
   return (
     <div
