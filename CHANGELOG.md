@@ -1,5 +1,11 @@
 # musae
 
+## 1.4.0
+
+### Minor Changes
+
+- 52b6fce: Add `SegmentedButton`, a Material 3 single- and multi-select segmented button with optional leading icons, a check icon for selected segments, disabled states, and accessible `aria-pressed` segments.
+
 ## 1.3.1
 
 ### Patch Changes
